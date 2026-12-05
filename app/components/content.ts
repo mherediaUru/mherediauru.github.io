@@ -19,7 +19,7 @@ export const work = [
   {
     slug: "agent-workbench",
     title: "Agent Workbench",
-    label: "Open-source project",
+    label: "Portfolio project",
     headline: "From a prompt change to a release decision.",
     summary: "A studio for configuring agents, testing them in chat, and comparing versions before release.",
     contribution: "Agent Workbench shares a runtime across three workflows: handling customer support, reporting on order data, and acting on orders. The operations workflow can apply a tag using a Shopify development store.",
