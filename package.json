@@ -1,0 +1,27 @@
+{
+  "name": "matias-heredia-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "check": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@fontsource/geist": "5.2.8",
+    "@fontsource/instrument-serif": "5.2.7",
+    "next": "16.5.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "playwright": "^1.60.0",
+    "typescript": "^5.9.3"
+  }
+}
