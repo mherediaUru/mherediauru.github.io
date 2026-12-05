@@ -1,4 +1,4 @@
-"""Generate the public résumé from the published professional summary."""
+"""Generate the public CV from the published professional summary."""
 
 from pathlib import Path
 

@@ -45,12 +45,21 @@ try {
         const response = await page.goto(new URL(path, url).href);
         assert.equal(response.status(), 200, path);
         assert.equal(await page.getByRole("heading", { level: 1 }).count(), 1);
+        assert.equal(await page.locator("html").getAttribute("lang"), "en-US");
+        assert.doesNotMatch(await page.locator("body").innerText(), /r[\u00e9]sum[\u00e9]/iu);
         for (const href of await page.locator("a[href]").evaluateAll((items) => items.map((item) => item.href))) {
           if (new URL(href).origin === url.origin) links.add(href);
         }
         if (path === "/") {
           await page.keyboard.press(name === "webkit" ? "Alt+Tab" : "Tab");
           assert.equal(await page.getByRole("link", { name: "Skip to content" }).evaluate((node) => document.activeElement === node), true);
+          const downloads = page.getByRole("link", { name: "Download CV", exact: true });
+          assert.equal(await downloads.count(), 2);
+          if (name === "chromium") {
+            const downloaded = page.waitForEvent("download");
+            await downloads.first().click();
+            assert.equal((await downloaded).suggestedFilename(), "matias-heredia-cv.pdf");
+          }
           await page.getByRole("button", { name: "Review", exact: true }).click();
           await page.getByText("Awaiting approval", { exact: true }).waitFor();
           await page.getByRole("button", { name: "Applied", exact: true }).click();
@@ -69,18 +78,36 @@ try {
           await page.getByText("Returns", { exact: true }).waitFor();
         }
         if (path === "/" || path === "/workbench-demo/") {
-          for (const width of [320, 390, 768, 1440]) {
-            await page.setViewportSize({ width, height: 900 });
-            assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${path} overflows at ${width}px`);
-          }
-          const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+          const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()
+            .catch((cause) => { throw new Error(`${name}: accessibility scan failed for ${path}`, { cause }); });
           assert.deepEqual(scan.violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]), []);
+          for (const width of [320, 390, 768, 1440, 1619, 1920]) {
+            await page.setViewportSize({ width, height: 900 });
+            const layout = await page.evaluate(async () => {
+              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+              const work = document.getElementById("work")?.getBoundingClientRect();
+              return { viewport: innerWidth, document: document.documentElement.scrollWidth, work: work?.toJSON() };
+            });
+            assert.equal(layout.viewport, width, `Unexpected viewport for ${path}`);
+            assert.ok(layout.document <= width, `${path} overflows at ${width}px`);
+            if (path === "/" && width >= 1440) {
+              assert.ok(layout.work && layout.work.width >= width * 0.92, `Selected work is too narrow at ${width}px`);
+              assert.ok(Math.abs(layout.work.left - (width - layout.work.right)) < 1, "Selected work has unequal side margins");
+            }
+          }
           if (screenshots && name === "chromium") {
+            await page.setViewportSize({ width: 1619, height: 921 });
+            if (path === "/") {
+              await page.screenshot({ path: `${screenshots}/cv-hero.png` });
+              await page.getByRole("region", { name: "Selected work" }).screenshot({ path: `${screenshots}/cv-selected-work.png` });
+              await page.evaluate(() => window.scrollTo(0, 0));
+            }
             await page.screenshot({ path: `${screenshots}/${path === "/" ? "cv" : "replay"}-desktop.png`, fullPage: true });
             await page.setViewportSize({ width: 390, height: 844 });
             await page.screenshot({ path: `${screenshots}/${path === "/" ? "cv" : "replay"}-mobile.png`, fullPage: true });
             await page.setViewportSize({ width: 1440, height: 900 });
           }
+          await page.setViewportSize({ width: 1440, height: 900 });
         }
       }
       for (const href of links) {

@@ -2,7 +2,7 @@ export const github = "https://github.com/mherediaUru";
 export const workbenchRepo = `${github}/agent-workbench`;
 export const workbenchDemo = process.env.NEXT_PUBLIC_WORKBENCH_URL || "/workbench-demo/";
 export const email = "herediasanchezmatias@gmail.com";
-export const resume = "/matias-heredia-resume.pdf";
+export const cv = "/matias-heredia-resume.pdf";
 
 export const work = [
   {
@@ -35,7 +35,7 @@ export const work = [
     summary: "I contributed to the Terraform configuration and deployment scripts for the move from EC2 to ECS.",
     contribution: "I helped update infrastructure and deployments during the migration, while continuing to ship customer-facing features across Django and Next.js.",
     decision: "The migration targeted recurring scaling incidents. My piece of the work focused on configuration and deployment changes that the team could maintain through subsequent releases.",
-    result: "Following the broader team migration, the platform supported 20M+ monthly users and the recurring scaling-related outages cited in my résumé stopped.",
+    result: "After the team migration, the platform supported 20M+ monthly users and the recurring scaling-related outages stopped.",
     stack: ["AWS ECS", "Terraform", "Django", "Next.js"],
   },
   {
