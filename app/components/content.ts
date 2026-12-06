@@ -23,9 +23,9 @@ export const work = [
     label: "Portfolio project",
     headline: "From a prompt change to a release decision.",
     summary: "A studio for configuring agents, testing them in chat, and comparing versions before release.",
-    contribution: "Agent Workbench shares a runtime across three workflows: handling customer support, reporting on order data, and acting on orders. The operations workflow can apply a tag using a Shopify development store.",
-    decision: "A run stays on its original agent version. An order change pauses for review, and approval applies to that specific order and tag. Offline evaluations use isolated fixtures and compare the candidate and baseline using the same cases.",
-    result: "The source includes a guided storefront demo, a reproducible local setup, and regression tests for workflow behavior. The release screen records the evaluation result used to promote a version.",
+    contribution: "I built a Workbench for configuring support, analytics, and operations agents. Each signed-in workspace can connect an OpenAI project key, select a model, and import order CSVs and policy documents.",
+    decision: "A run pins its agent and data versions. Order changes pause for approval. Evaluations compare candidate and baseline against the same cases and data snapshot, with test writes isolated from the workspace.",
+    result: "The full dashboard runs locally with Docker Compose. The public replay shows approvals, analytics, and support citations. Automated checks cover workspace isolation and the evaluation trail used to publish and restore versions.",
     stack: ["Next.js", "TypeScript", "LangGraph", "Postgres", "Shopify"],
   },
   {

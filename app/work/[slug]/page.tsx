@@ -55,7 +55,7 @@ export default async function CaseStudy({ params }: Props) {
           <section><h2>{item.slug === "agent-workbench" ? "The workflow" : "My contribution"}</h2><p>{item.contribution}</p></section>
           <section><h2>Engineering decisions</h2><p>{item.decision}</p></section>
           <section><h2>Outcome</h2><p>{item.result}</p></section>
-          {item.slug === "agent-workbench" && <section><h2>What the first run caught</h2><p>The first end-to-end run failed before showing an approval. A graph node and a checkpoint field shared the same name. I renamed the node and added coverage that pauses the graph, restores it from a checkpoint, and applies the approved tag exactly once. The fixture suite now checks 24 scenarios and invariants, including ambiguous order requests, empty reports and unsupported support requests.</p></section>}
+          {item.slug === "agent-workbench" && <section><h2>What the first run caught</h2><p>The first end-to-end run failed before showing an approval. A graph node and a checkpoint field shared the same name. I renamed the node and added coverage that pauses the graph, restores it from a checkpoint, and applies the approved tag exactly once. The test suite covers ambiguous order requests, empty reports, unsupported support requests, and isolation between workspaces.</p></section>}
         </div>
         <a className="text-link case-back" href="/#work">← Back to selected work</a>
       </main>
