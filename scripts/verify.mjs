@@ -60,11 +60,18 @@ try {
             await downloads.first().click();
             assert.equal((await downloaded).suggestedFilename(), "matias-heredia-cv.pdf");
           }
-          await page.getByRole("button", { name: "Review", exact: true }).click();
-          await page.getByText("Awaiting approval", { exact: true }).waitFor();
-          await page.getByRole("button", { name: "Applied", exact: true }).click();
-          await page.getByText("Change applied", { exact: true }).waitFor();
-          await page.evaluate(() => window.scrollTo(0, 0));
+          const featured = page.getByRole("navigation", { name: "Featured projects" });
+          for (const label of ["Hiro AI", "Agent Workbench"]) {
+            const link = featured.getByRole("link", { name: label, exact: true });
+            assert.equal(await link.isVisible(), true);
+            assert.ok((await link.boundingBox()).y < 900, `${label} is below the first desktop viewport`);
+          }
+          assert.equal(await page.getByText("Editing workflow", { exact: true }).count(), 0);
+          assert.ok(await page.getByText("Currently at Ambassador Software", { exact: true }).isVisible());
+        }
+        if (path === "/work/hiro-ai/") {
+          const steps = page.getByRole("list", { name: "Hiro AI editing steps" });
+          assert.equal(await steps.getByRole("listitem").count(), 4);
         }
         if (path === "/workbench-demo/") {
           await page.getByRole("button", { name: "Approve change" }).click();
@@ -90,6 +97,11 @@ try {
             });
             assert.equal(layout.viewport, width, `Unexpected viewport for ${path}`);
             assert.ok(layout.document <= width, `${path} overflows at ${width}px`);
+            if (path === "/" && width === 390) {
+              const featured = page.getByRole("navigation", { name: "Featured projects" });
+              const bounds = await featured.getByRole("link", { name: "Agent Workbench", exact: true }).boundingBox();
+              assert.ok(bounds && bounds.y + bounds.height <= 844, "Workbench link is below a typical mobile viewport");
+            }
             if (path === "/" && width >= 1440) {
               assert.ok(layout.work && layout.work.width >= width * 0.92, `Selected work is too narrow at ${width}px`);
               assert.ok(Math.abs(layout.work.left - (width - layout.work.right)) < 1, "Selected work has unequal side margins");

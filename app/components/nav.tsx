@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  ["work", "Work"],
   ["experience", "Experience"],
+  ["work", "Work"],
   ["contact", "Contact"],
 ];
 

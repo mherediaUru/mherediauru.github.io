@@ -1,6 +1,7 @@
 export const github = "https://github.com/mherediaUru";
 export const workbenchRepo = `${github}/agent-workbench`;
-export const workbenchDemo = process.env.NEXT_PUBLIC_WORKBENCH_URL || "/workbench-demo/";
+export const workbenchDemo = "/workbench-demo/";
+export const hostedWorkbench = process.env.NEXT_PUBLIC_WORKBENCH_URL;
 export const email = "herediasanchezmatias@gmail.com";
 export const cv = "/matias-heredia-resume.pdf";
 
@@ -52,9 +53,35 @@ export const work = [
 ] as const;
 
 export const experience = [
-  { dates: "Jun 2026–present", company: "Ambassador Software", role: "Software Engineering Team Lead", description: "Lead six senior engineers, set release priorities with Product, and ship across the stack. Built the Hiro AI editing agent.", case: "hiro-ai" },
-  { dates: "Aug 2023–May 2026", company: "Ambassador Software", role: "Senior Software Engineer", description: "Built SaaS features with Django and Next.js and contributed to the AWS migration from EC2 to ECS.", case: "ambassador" },
-  { dates: "Jan 2021–Jul 2023", company: "Slice · via Intive", role: "Senior Software Engineer", description: "Delivered redesign and backend refactoring work for a high-traffic ordering platform.", case: "slice" },
-  { dates: "Jun 2017–Dec 2020", company: "MILC Group · via CodigoDelSur", role: "Full Stack Developer", description: "Built cloud and offline features for dairy operations, field sensors, and mobile apps." },
-  { dates: "Feb 2016–Jun 2017", company: "Icitelco", role: "Junior Developer", description: "Built business management features and REST and SOAP integrations." },
+  {
+    dates: "Jun 2026–present", company: "Ambassador Software", role: "Software Engineering Team Lead", case: "hiro-ai",
+    description: "Lead six senior engineers, set release priorities with Product, mentor through design and code reviews, and ship across the stack.",
+    highlights: [
+      "Built Hiro AI’s visual editor agent with LangGraph and LangChain. Evaluated prompt changes against expected edits and monitored the workflow in production.",
+      "Made passing Playwright checks a requirement for merges and deployments. Built QA Report to seed test data, run browser and API checks, and turn Jira tickets into test guides and documentation drafts.",
+      "Built Claude-powered weekly reports to give stakeholders visibility into delivery, roadmap status, and test coverage.",
+    ],
+  },
+  {
+    dates: "Aug 2023–May 2026", company: "Ambassador Software", role: "Senior Software Engineer", case: "ambassador",
+    description: "Built customer-facing SaaS features across Django and Next.js. Contributed Terraform and deployment changes to the team’s move from EC2 to ECS, after which the platform supported 20M+ monthly users and recurring scaling-related outages stopped.",
+  },
+  {
+    dates: "Jan 2021–Jul 2023", company: "Slice · via Intive", role: "Senior Software Engineer", case: "slice",
+    description: "Delivered redesign and backend refactoring for a high-traffic ordering platform. Identified performance bottlenecks, proposed improvements, and helped onboard engineers.",
+  },
+  {
+    dates: "Jun 2017–Dec 2020", company: "MILC Group · via CodigoDelSur", role: "Full Stack Developer",
+    description: "Designed cloud services connecting dairy operations, field sensors, and iOS and Android apps. Added offline synchronization to maintain workflows during connectivity loss and worked directly with US clients.",
+  },
+  {
+    dates: "Feb 2016–Jun 2017", company: "Icitelco", role: "Junior Developer",
+    description: "Built business management features and REST and SOAP integrations using Java EE, JavaScript, and PostgreSQL.",
+  },
+] as const;
+
+export const expertise = [
+  { area: "Engineering leadership", details: "Mentoring, architecture reviews, product planning, and release quality" },
+  { area: "Full-stack & cloud", details: "TypeScript, React, Next.js, Python, Django, PostgreSQL, AWS, and Terraform" },
+  { area: "Applied AI & quality", details: "LangGraph, LangChain, RAG, prompt evaluation, production monitoring, and Playwright" },
 ] as const;

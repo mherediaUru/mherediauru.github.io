@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { work, workbenchDemo, workbenchRepo } from "../../components/content";
+import { hostedWorkbench, work, workbenchDemo, workbenchRepo } from "../../components/content";
 import { SiteNav } from "../../components/nav";
-import { Walkthrough } from "../../components/walkthrough";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,12 +32,20 @@ export default async function CaseStudy({ params }: Props) {
           <ul className="tags" aria-label="Technologies">{item.stack.map((tag) => <li key={tag}>{tag}</li>)}</ul>
           {item.slug === "agent-workbench" && (
             <div className="actions">
-              {workbenchDemo && <a className="button primary" href={workbenchDemo}>Try the demo ↗</a>}
+              {hostedWorkbench && <a className="button primary" href={hostedWorkbench}>Open Workbench ↗</a>}
+              <a className={hostedWorkbench ? "button secondary" : "button primary"} href={workbenchDemo}>Watch the workflow replay ↗</a>
               <a className="button secondary" href={workbenchRepo}>View source ↗</a>
             </div>
           )}
         </div>
-        {item.slug === "hiro-ai" && <Walkthrough />}
+        {item.slug === "hiro-ai" && (
+          <ol className="case-workflow" aria-label="Hiro AI editing steps">
+            <li><strong>Request</strong><span>The user describes a change.</span></li>
+            <li><strong>Propose</strong><span>The agent validates the exact block and drafts the edit.</span></li>
+            <li><strong>Review</strong><span>The user can revise, reject, or approve the proposal.</span></li>
+            <li><strong>Apply</strong><span>The approved edit updates the selected block.</span></li>
+          </ol>
+        )}
         {item.slug === "agent-workbench" && (
           <div className="case-workflow" aria-label="Agent delivery workflow">
             {["Configure", "Test in chat", "Compare versions", "Publish"].map((step) => <span key={step}>{step}</span>)}
